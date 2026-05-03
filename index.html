@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Angels Daycare – Ruiru, Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #FFF8F0;
+    --cream: #FFF3E6;
+    --sunshine: #FFB830;
+    --sunshine-deep: #F59E0B;
+    --coral: #FF6B6B;
+    --coral-light: #FFE5E5;
+    --mint: #4ECDC4;
+    --mint-light: #E0FAF8;
+    --lavender: #A78BFA;
+    --lavender-light: #EDE9FE;
+    --green: #6BCB77;
+    --green-light: #E7F9E9;
+    --ink: #2D2D2D;
+    --mid: #5C5C6E;
+    --soft: #9090A5;
+    --white: #FFFFFF;
+    --radius: 24px;
+    --radius-sm: 12px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--sky);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 { font-family: 'Baloo 2', cursive; }
+
+  /* ── DECORATIVE BG SHAPES ── */
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 5%;
+    background: rgba(255,248,240,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 2px solid rgba(255,184,48,0.18);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--sunshine);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 4px 14px rgba(255,184,48,0.4);
+  }
+
+  .nav-logo-text {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .nav-logo-text span { color: var(--coral); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 7px 16px;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+
+  .nav-links a:hover {
+    background: var(--sunshine);
+    color: var(--ink);
+  }
+
+  .nav-cta {
+    background: var(--coral) !important;
+    color: var(--white) !important;
+    padding: 8px 22px !important;
+    border-radius: 100px !important;
+    box-shadow: 0 4px 14px rgba(255,107,107,0.35);
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255,107,107,0.4) !important;
+    background: var(--coral) !important;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 5% 80px;
+    overflow: hidden;
+  }
+
+  .hero-blob1 { width: 500px; height: 500px; background: var(--sunshine); top: -100px; right: -100px; }
+  .hero-blob2 { width: 350px; height: 350px; background: var(--coral); bottom: 50px; left: -80px; }
+  .hero-blob3 { width: 300px; height: 300px; background: var(--mint); top: 40%; right: 30%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sunshine);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+    animation: fadeSlideUp 0.6s ease both;
+    box-shadow: 0 4px 14px rgba(255,184,48,0.3);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    color: var(--ink);
+    margin-bottom: 20px;
+    animation: fadeSlideUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 .accent { color: var(--coral); }
+  .hero h1 .accent2 { color: var(--mint); }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 480px;
+    animation: fadeSlideUp 0.7s ease 0.2s both;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    animation: fadeSlideUp 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    background: var(--coral);
+    color: var(--white);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 30px;
+    border-radius: 100px;
+    text-decoration: none;
+    box-shadow: 0 6px 20px rgba(255,107,107,0.38);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,107,107,0.45); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--ink);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 14px 30px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: 2.5px solid var(--ink);
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { background: var(--ink); color: var(--white); transform: translateY(-3px); }
+
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1;
+    animation: fadeSlideLeft 0.8s ease 0.2s both;
+  }
+
+  .hero-card-cluster {
+    position: relative;
+    width: 420px;
+    height: 460px;
+  }
+
+  .hero-main-card {
+    position: absolute;
+    top: 20px; left: 20px;
+    width: 320px;
+    background: var(--white);
+    border-radius: 28px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    border: 2px solid rgba(255,184,48,0.2);
+  }
+
+  .hero-main-card .card-emoji { font-size: 3.5rem; margin-bottom: 14px; display: block; }
+  .hero-main-card h3 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .hero-main-card p { color: var(--mid); font-size: 0.92rem; line-height: 1.6; }
+
+  .floating-pill {
+    position: absolute;
+    background: var(--white);
+    border-radius: 100px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.1);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .pill1 { top: 0px; right: 0px; animation-delay: 0s; }
+  .pill2 { bottom: 60px; right: 10px; animation-delay: 1s; }
+  .pill3 { bottom: 10px; left: 10px; animation-delay: 0.5s; }
+
+  .pill-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    position: relative;
+    background: var(--ink);
+    padding: 40px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+
+  .stats-strip::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg, transparent, transparent 20px,
+      rgba(255,255,255,0.02) 20px, rgba(255,255,255,0.02) 40px
+    );
+  }
+
+  .stat {
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat-number {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--sunshine);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label { color: rgba(255,255,255,0.65); font-size: 0.9rem; margin-top: 4px; font-weight: 600; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 5%; }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  .tag-coral { background: var(--coral-light); color: var(--coral); }
+  .tag-mint { background: var(--mint-light); color: #2ab5ad; }
+  .tag-lavender { background: var(--lavender-light); color: var(--lavender); }
+  .tag-green { background: var(--green-light); color: #3a9e45; }
+  .tag-yellow { background: #FFF3CD; color: #9a7a00; }
+
+  .section-title {
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--ink);
+    max-width: 540px;
+    margin-bottom: 14px;
+  }
+
+  .section-desc {
+    color: var(--mid);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 50px;
+  }
+
+  /* ── PROGRAMS ── */
+  .programs { background: var(--white); }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .program-card {
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+
+  .program-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  }
+
+  .program-card.c1 { background: linear-gradient(135deg, #FFE9E9 0%, #FFF5CC 100%); border: 2px solid #FFD3D3; }
+  .program-card.c2 { background: linear-gradient(135deg, #E0FAF8 0%, #EDE9FE 100%); border: 2px solid #B2EDE9; }
+  .program-card.c3 { background: linear-gradient(135deg, #E7F9E9 0%, #E0FAF8 100%); border: 2px solid #B6EDBB; }
+  .program-card.c4 { background: linear-gradient(135deg, #EDE9FE 0%, #FFE5E5 100%); border: 2px solid #D0BCFF; }
+
+  .program-emoji { font-size: 2.6rem; display: block; margin-bottom: 16px; }
+  .program-age {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 12px;
+    border-radius: 100px;
+    background: rgba(0,0,0,0.08);
+    color: var(--mid);
+    margin-bottom: 12px;
+  }
+
+  .program-card h3 { font-size: 1.3rem; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .program-card p { color: var(--mid); font-size: 0.93rem; line-height: 1.65; margin-bottom: 20px; }
+
+  .program-features { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .program-features li {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .program-features li::before { content: '✓'; color: var(--coral); font-weight: 800; }
+
+  /* ── WHY US ── */
+  .why { background: var(--cream); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+
+  .why-items { display: flex; flex-direction: column; gap: 24px; }
+
+  .why-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--white);
+    padding: 24px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+
+  .why-item:hover { transform: translateX(6px); }
+
+  .why-icon {
+    width: 52px; height: 52px; flex-shrink: 0;
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .wi1 { background: var(--coral-light); }
+  .wi2 { background: var(--mint-light); }
+  .wi3 { background: var(--lavender-light); }
+  .wi4 { background: var(--green-light); }
+  .wi5 { background: #FFF3CD; }
+
+  .why-item h4 { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+  .why-item p { font-size: 0.9rem; color: var(--mid); line-height: 1.6; }
+
+  .why-visual {
+    position: relative;
+    height: 460px;
+  }
+
+  .why-big-card {
+    position: absolute;
+    top: 0; right: 0;
+    width: 320px;
+    background: var(--white);
+    border-radius: 28px;
+    padding: 28px;
+    box-shadow: 0 16px 50px rgba(0,0,0,0.1);
+  }
+
+  .why-big-card .big-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
+  .why-big-card h3 { font-size: 1.3rem; font-weight: 800; margin-bottom: 8px; }
+  .why-big-card p { color: var(--mid); font-size: 0.9rem; line-height: 1.6; }
+
+  .why-small-card {
+    position: absolute;
+    bottom: 20px; left: 0;
+    background: var(--sunshine);
+    border-radius: 22px;
+    padding: 22px 24px;
+    width: 220px;
+    box-shadow: 0 10px 30px rgba(255,184,48,0.35);
+  }
+
+  .why-small-card .num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    display: block;
+  }
+  .why-small-card p { color: rgba(0,0,0,0.65); font-size: 0.88rem; font-weight: 600; margin-top: 4px; }
+
+  /* ── SCHEDULE ── */
+  .schedule { background: var(--white); }
+
+  .schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+
+  .schedule-card {
+    background: var(--sky);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    text-align: center;
+    border: 2px solid transparent;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .schedule-card:hover {
+    border-color: var(--sunshine);
+    background: var(--white);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  }
+
+  .schedule-time {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  .schedule-icon { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+  .schedule-activity { font-weight: 700; font-size: 0.95rem; color: var(--ink); margin-bottom: 4px; }
+  .schedule-note { font-size: 0.8rem; color: var(--soft); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials { background: var(--ink); position: relative; overflow: hidden; }
+  .testimonials .blob { opacity: 0.1; }
+  .test-blob1 { width: 400px; height: 400px; background: var(--coral); top: -100px; left: -100px; }
+  .test-blob2 { width: 350px; height: 350px; background: var(--mint); bottom: -80px; right: -80px; }
+
+  .testimonials .section-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); }
+  .testimonials .section-title { color: var(--white); }
+  .testimonials .section-desc { color: rgba(255,255,255,0.55); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tcard {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 30px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.25s, background 0.25s;
+  }
+
+  .tcard:hover { transform: translateY(-6px); background: rgba(255,255,255,0.11); }
+
+  .tcard-stars { color: var(--sunshine); font-size: 1rem; letter-spacing: 2px; margin-bottom: 14px; }
+
+  .tcard-quote {
+    color: rgba(255,255,255,0.85);
+    font-size: 0.97rem;
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 22px;
+  }
+
+  .tcard-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .tcard-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .av1 { background: var(--coral); }
+  .av2 { background: var(--mint); }
+  .av3 { background: var(--lavender); }
+  .av4 { background: var(--sunshine); }
+
+  .tcard-name { font-weight: 700; color: var(--white); font-size: 0.9rem; }
+  .tcard-role { color: rgba(255,255,255,0.45); font-size: 0.8rem; }
+
+  /* ── GALLERY ── */
+  .gallery { background: var(--sky); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: auto auto;
+    gap: 16px;
+  }
+
+  .gallery-item {
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    border: 2px solid rgba(0,0,0,0.05);
+    transition: transform 0.25s, box-shadow 0.25s;
+    min-height: 160px;
+  }
+
+  .gallery-item:hover { transform: scale(1.03); box-shadow: 0 12px 36px rgba(0,0,0,0.12); }
+  .gallery-item.span2 { grid-column: span 2; }
+  .gallery-item .g-emoji { font-size: 2.5rem; }
+  .gallery-item .g-label { font-weight: 700; font-size: 0.9rem; color: var(--mid); }
+
+  .gi1 { background: linear-gradient(135deg, #FFE9E9, #FFD3D3); }
+  .gi2 { background: linear-gradient(135deg, #E0FAF8, #B2EDE9); }
+  .gi3 { background: linear-gradient(135deg, #E7F9E9, #B6EDBB); }
+  .gi4 { background: linear-gradient(135deg, #EDE9FE, #D0BCFF); }
+  .gi5 { background: linear-gradient(135deg, #FFF3CD, #FFE082); }
+  .gi6 { background: linear-gradient(135deg, #FFE5E5, #FFC1CC); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+    padding: 90px 5%;
+  }
+
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+
+  .contact-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--sky);
+    padding: 22px 24px;
+    border-radius: var(--radius);
+    border: 2px solid rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+  }
+
+  .contact-item:hover { transform: translateX(6px); }
+
+  .ci-icon {
+    width: 48px; height: 48px; flex-shrink: 0;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+  }
+
+  .cii1 { background: var(--coral-light); }
+  .cii2 { background: var(--mint-light); }
+  .cii3 { background: var(--lavender-light); }
+  .cii4 { background: #FFF3CD; }
+
+  .ci-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--soft); margin-bottom: 4px; }
+  .ci-value { font-weight: 700; font-size: 1rem; color: var(--ink); }
+  .ci-value a { color: var(--coral); text-decoration: none; }
+  .ci-value a:hover { text-decoration: underline; }
+
+  /* Form */
+  .contact-form { display: flex; flex-direction: column; gap: 18px; }
+
+  .contact-form h3 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mid);
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    padding: 13px 16px;
+    border: 2px solid rgba(0,0,0,0.08);
+    border-radius: var(--radius-sm);
+    background: var(--sky);
+    color: var(--ink);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--sunshine);
+    box-shadow: 0 0 0 4px rgba(255,184,48,0.15);
+    background: var(--white);
+  }
+
+  .form-submit {
+    background: var(--coral);
+    color: var(--white);
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 15px 32px;
+    border: none;
+    border-radius: 100px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,107,107,0.38);
+    transition: transform 0.2s, box-shadow 0.2s;
+    align-self: flex-start;
+  }
+
+  .form-submit:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(255,107,107,0.45); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.6);
+    padding: 50px 5% 30px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-logo-icon {
+    width: 40px; height: 40px;
+    background: var(--sunshine);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+
+  .footer-logo-text {
+    font-family: 'Baloo 2', cursive;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--white);
+  }
+
+  .footer-tagline { font-size: 0.9rem; line-height: 1.65; max-width: 280px; }
+
+  .footer-heading { font-family: 'Baloo 2', cursive; font-weight: 700; font-size: 1rem; color: var(--white); margin-bottom: 16px; }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a { color: rgba(255,255,255,0.55); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--sunshine); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-bottom p { font-size: 0.85rem; }
+  .footer-bottom .heart { color: var(--coral); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeSlideLeft {
+    from { opacity: 0; transform: translate(40px, -50%); }
+    to { opacity: 1; transform: translate(0, -50%); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── MOBILE HAMBURGER ── */
+  .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.5rem; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero-visual { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .why-visual { display: none; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item.span2 { grid-column: span 1; }
+    .contact { grid-template-columns: 1fr; gap: 50px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: block; }
+    .stats-strip { gap: 30px; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 30px; }
+    .footer-bottom { flex-direction: column; text-align: center; }
+  }
+
+  /* ── FLOATING WHATSAPP ── */
+  .whatsapp-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 999;
+    background: #25D366;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 6px 24px rgba(37,211,102,0.45);
+    text-decoration: none;
+    animation: float 2.5s ease-in-out infinite;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .whatsapp-float:hover {
+    transform: scale(1.12);
+    box-shadow: 0 10px 36px rgba(37,211,102,0.55);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">👼</div>
+    <div class="nav-logo-text">Little <span>Angels</span><br>Daycare</div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#why">About</a></li>
+    <li><a href="#schedule">Schedule</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact" class="nav-cta">Enroll Now</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="toggleNav()">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob hero-blob1"></div>
+  <div class="blob hero-blob2"></div>
+  <div class="blob hero-blob3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">📍 Ruiru, Kiambu County · Kenya</div>
+    <h1>Where Little <span class="accent">Angels</span><br>Learn & <span class="accent2">Grow</span> 🌟</h1>
+    <p class="hero-desc">A warm, nurturing, and safe haven for your child's early development. We combine play-based learning with loving care to set the foundation for a bright future.</p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">✨ Enroll Your Child</a>
+      <a href="#programs" class="btn-outline">Explore Programs →</a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card-cluster">
+      <div class="hero-main-card">
+        <span class="card-emoji">🎨</span>
+        <h3>Creative Learning</h3>
+        <p>Hands-on activities that spark imagination and build essential skills every day.</p>
+      </div>
+      <div class="floating-pill pill1">
+        <div class="pill-dot" style="background: var(--green)"></div>
+        <span>Licensed & Trusted</span>
+      </div>
+      <div class="floating-pill pill2">
+        <div class="pill-dot" style="background: var(--coral)"></div>
+        <span>🍽️ Meals Included</span>
+      </div>
+      <div class="floating-pill pill3">
+        <div class="pill-dot" style="background: var(--sunshine)"></div>
+        <span>Mon – Sat Open</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat"><span class="stat-number">200+</span><div class="stat-label">Happy Children</div></div>
+  <div class="stat"><span class="stat-number">8+</span><div class="stat-label">Years of Excellence</div></div>
+  <div class="stat"><span class="stat-number">15</span><div class="stat-label">Qualified Staff</div></div>
+  <div class="stat"><span class="stat-number">4.9★</span><div class="stat-label">Parent Rating</div></div>
+</div>
+
+<!-- PROGRAMS -->
+<section class="programs reveal" id="programs">
+  <div class="section-tag tag-coral">🌈 Our Programs</div>
+  <h2 class="section-title">The Right Program for Every Little One</h2>
+  <p class="section-desc">We offer age-appropriate programs designed by child development experts to nurture each stage of your child's growth.</p>
+
+  <div class="programs-grid">
+    <div class="program-card c1">
+      <span class="program-emoji">🍼</span>
+      <span class="program-age">3 – 12 months</span>
+      <h3>Infant Care</h3>
+      <p>Gentle, responsive care in a calm and loving environment tailored for your youngest ones.</p>
+      <ul class="program-features">
+        <li>1:3 caregiver ratio</li>
+        <li>Sensory play activities</li>
+        <li>Sleep & feed routine support</li>
+        <li>Daily parent updates</li>
+      </ul>
+    </div>
+    <div class="program-card c2">
+      <span class="program-emoji">🐣</span>
+      <span class="program-age">1 – 2 years</span>
+      <h3>Toddler Discovery</h3>
+      <p>Building curiosity and first social skills through structured exploration and play.</p>
+      <ul class="program-features">
+        <li>Language development focus</li>
+        <li>Motor skills activities</li>
+        <li>Music & movement</li>
+        <li>Potty training support</li>
+      </ul>
+    </div>
+    <div class="program-card c3">
+      <span class="program-emoji">🎨</span>
+      <span class="program-age">2 – 4 years</span>
+      <h3>Playgroup</h3>
+      <p>Creative learning experiences that develop confidence, creativity, and social bonds.</p>
+      <ul class="program-features">
+        <li>Arts & crafts daily</li>
+        <li>Outdoor play time</li>
+        <li>Story & drama sessions</li>
+        <li>STEM exploration</li>
+      </ul>
+    </div>
+    <div class="program-card c4">
+      <span class="program-emoji">📚</span>
+      <span class="program-age">4 – 6 years</span>
+      <h3>Pre-Primary</h3>
+      <p>School-readiness program that builds literacy, numeracy, and emotional intelligence.</p>
+      <ul class="program-features">
+        <li>Reading & writing prep</li>
+        <li>Basic maths & science</li>
+        <li>Kiswahili & English</li>
+        <li>School transition support</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why reveal" id="why">
+  <div class="why-grid">
+    <div>
+      <div class="section-tag tag-mint">💛 Why Choose Us</div>
+      <h2 class="section-title">A Place Your Child Will Love Every Day</h2>
+      <p class="section-desc">We believe every child deserves a safe, joyful, and stimulating environment where they can thrive.</p>
+
+      <div class="why-items">
+        <div class="why-item">
+          <div class="why-icon wi1">🛡️</div>
+          <div>
+            <h4>Safe & Secure Facility</h4>
+            <p>Fully secured premises with CCTV monitoring, safe play equipment, and strict visitor protocols.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon wi2">👩‍🏫</div>
+          <div>
+            <h4>Qualified, Caring Teachers</h4>
+            <p>All our teachers are trained in early childhood education and passionate about child development.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon wi3">🥗</div>
+          <div>
+            <h4>Nutritious Meals Provided</h4>
+            <p>We serve healthy, balanced meals and snacks planned by a nutritionist throughout the day.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon wi4">📱</div>
+          <div>
+            <h4>Regular Parent Updates</h4>
+            <p>Stay connected with daily activity reports, photos, and direct communication with your child's teacher.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-icon wi5">🌳</div>
+          <div>
+            <h4>Outdoor & Nature Play</h4>
+            <p>Spacious outdoor play areas that encourage physical development, team play, and a love for nature.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-visual">
+      <div class="why-big-card">
+        <span class="big-emoji">🌟</span>
+        <h3>Award-Winning Early Childhood Program</h3>
+        <p>Recognised for excellence in child-centred learning and parent engagement in Kiambu County.</p>
+      </div>
+      <div class="why-small-card">
+        <span class="num">98%</span>
+        <p>Parent satisfaction rate from our most recent survey</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DAILY SCHEDULE -->
+<section class="schedule reveal" id="schedule">
+  <div class="section-tag tag-lavender">🕐 Daily Schedule</div>
+  <h2 class="section-title">A Structured, Fun-Filled Day</h2>
+  <p class="section-desc">Every day is thoughtfully planned to balance learning, play, rest, and nutrition.</p>
+
+  <div class="schedule-grid">
+    <div class="schedule-card">
+      <span class="schedule-icon">🌅</span>
+      <div class="schedule-time">6:30 – 8:00</div>
+      <div class="schedule-activity">Arrival & Free Play</div>
+      <div class="schedule-note">Warm welcome & settling in</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🥣</span>
+      <div class="schedule-time">8:00 – 8:30</div>
+      <div class="schedule-activity">Breakfast</div>
+      <div class="schedule-note">Nutritious morning meal</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">📖</span>
+      <div class="schedule-time">8:30 – 10:00</div>
+      <div class="schedule-activity">Learning Circle</div>
+      <div class="schedule-note">Stories, songs & lessons</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🏃</span>
+      <div class="schedule-time">10:00 – 11:00</div>
+      <div class="schedule-activity">Outdoor Play</div>
+      <div class="schedule-note">Physical fun & teamwork</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🎨</span>
+      <div class="schedule-time">11:00 – 12:00</div>
+      <div class="schedule-activity">Creative Activities</div>
+      <div class="schedule-note">Art, crafts & STEM</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🍽️</span>
+      <div class="schedule-time">12:00 – 12:45</div>
+      <div class="schedule-activity">Lunch</div>
+      <div class="schedule-note">Hot & balanced meal</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">😴</span>
+      <div class="schedule-time">12:45 – 2:30</div>
+      <div class="schedule-activity">Nap / Rest Time</div>
+      <div class="schedule-note">Quiet relaxation</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🧩</span>
+      <div class="schedule-time">2:30 – 4:00</div>
+      <div class="schedule-activity">Afternoon Activities</div>
+      <div class="schedule-note">Puzzles, blocks & music</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🍎</span>
+      <div class="schedule-time">4:00 – 4:30</div>
+      <div class="schedule-activity">Afternoon Snack</div>
+      <div class="schedule-note">Healthy snacks & juice</div>
+    </div>
+    <div class="schedule-card">
+      <span class="schedule-icon">🌇</span>
+      <div class="schedule-time">4:30 – 6:00</div>
+      <div class="schedule-activity">Pick-up Time</div>
+      <div class="schedule-note">Parent handover & recap</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO (GALLERY STYLE) -->
+<section class="gallery reveal">
+  <div class="section-tag tag-green">🌈 Life at Little Angels</div>
+  <h2 class="section-title">Every Day is a New Adventure</h2>
+  <p class="section-desc">From imaginative play to focused learning, life at Little Angels is full of joy, discovery, and friendship.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item gi1 span2">
+      <div class="g-emoji">🎭</div>
+      <div class="g-label">Drama & Role Play</div>
+    </div>
+    <div class="gallery-item gi2">
+      <div class="g-emoji">🔬</div>
+      <div class="g-label">Science Experiments</div>
+    </div>
+    <div class="gallery-item gi3">
+      <div class="g-emoji">🌱</div>
+      <div class="g-label">Gardening Club</div>
+    </div>
+    <div class="gallery-item gi4">
+      <div class="g-emoji">🎵</div>
+      <div class="g-label">Music & Dance</div>
+    </div>
+    <div class="gallery-item gi5">
+      <div class="g-emoji">📸</div>
+      <div class="g-label">Show & Tell</div>
+    </div>
+    <div class="gallery-item gi6 span2">
+      <div class="g-emoji">🏆</div>
+      <div class="g-label">Monthly Celebrations & Graduations</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal" id="testimonials">
+  <div class="blob test-blob1"></div>
+  <div class="blob test-blob2"></div>
+
+  <div style="position: relative; z-index: 1;">
+    <div class="section-tag">💬 Parent Reviews</div>
+    <h2 class="section-title">What Families Say About Us</h2>
+    <p class="section-desc">Our greatest reward is the trust and love of the families we serve.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">"Little Angels has been an absolute blessing. My daughter runs into school every morning — she genuinely loves it there. The teachers are so warm and caring, and we always get updates throughout the day."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar av1">🙋‍♀️</div>
+        <div>
+          <div class="tcard-name">Mary Wanjiku</div>
+          <div class="tcard-role">Mother of Amelia, 3 yrs</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">"The progress I've seen in my son since joining Little Angels is incredible. His language skills, social confidence, and curiosity have blossomed. I couldn't have asked for a better start for him."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar av2">👨</div>
+        <div>
+          <div class="tcard-name">David Kamau</div>
+          <div class="tcard-role">Father of Brian, 4 yrs</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">"From the clean facilities to the thoughtful curriculum, everything about Little Angels Daycare shows how much they genuinely care. The meals are great and the staff always go the extra mile."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar av3">🙋‍♀️</div>
+        <div>
+          <div class="tcard-name">Grace Njoroge</div>
+          <div class="tcard-role">Mother of twins, 2 yrs</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard">
+      <div class="tcard-stars">★★★★★</div>
+      <p class="tcard-quote">"As a working parent in Ruiru, finding quality childcare was my biggest concern. Little Angels gave us peace of mind. I know my daughter is safe, loved, and learning every single day."</p>
+      <div class="tcard-author">
+        <div class="tcard-avatar av4">👩</div>
+        <div>
+          <div class="tcard-name">Sharon Muthoni</div>
+          <div class="tcard-role">Mother of Zoe, 5 yrs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact reveal" id="contact">
+  <div class="contact-info">
+    <div>
+      <div class="section-tag tag-yellow">📬 Get in Touch</div>
+      <h2 class="section-title">Come Visit Us in Ruiru</h2>
+      <p class="section-desc">We'd love to meet you and your little one! Book a free tour or reach out with any questions.</p>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon cii1">📞</div>
+      <div>
+        <div class="ci-label">Phone & WhatsApp</div>
+        <div class="ci-value"><a href="tel:+254769711882">0769 711 882</a></div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon cii2">📍</div>
+      <div>
+        <div class="ci-label">Location</div>
+        <div class="ci-value">Ruiru Town, Kiambu County, Kenya</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon cii3">🕐</div>
+      <div>
+        <div class="ci-label">Operating Hours</div>
+        <div class="ci-value">Monday – Saturday: 6:30 AM – 6:00 PM</div>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon cii4">📧</div>
+      <div>
+        <div class="ci-label">Email</div>
+        <div class="ci-value"><a href="mailto:info@littleangelsdaycare.co.ke">info@littleangelsdaycare.co.ke</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <h3>Book a Free Tour 👋</h3>
+    <p style="color: var(--mid); font-size: 0.93rem; margin-top: -10px;">Fill out the form and we'll get back to you within 24 hours.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Parent's Name</label>
+        <input type="text" placeholder="e.g. Jane Kamau">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="e.g. 0712 345 678">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Child's Name</label>
+        <input type="text" placeholder="e.g. Angela">
+      </div>
+      <div class="form-group">
+        <label>Child's Age</label>
+        <select>
+          <option value="">Select age</option>
+          <option>3 – 12 months</option>
+          <option>1 – 2 years</option>
+          <option>2 – 4 years</option>
+          <option>4 – 6 years</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Program of Interest</label>
+      <select>
+        <option value="">Choose a program</option>
+        <option>Infant Care</option>
+        <option>Toddler Discovery</option>
+        <option>Playgroup</option>
+        <option>Pre-Primary</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message (Optional)</label>
+      <textarea rows="4" placeholder="Any questions or special requirements…"></textarea>
+    </div>
+    <button class="form-submit" onclick="handleSubmit(event)">Send Message ✉️</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon">👼</div>
+        <div class="footer-logo-text">Little Angels Daycare</div>
+      </div>
+      <p class="footer-tagline">Nurturing little minds and hearts in Ruiru, Kenya. Where every child is an angel with the potential to shine.</p>
+    </div>
+
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#programs">Our Programs</a></li>
+        <li><a href="#why">About Us</a></li>
+        <li><a href="#schedule">Daily Schedule</a></li>
+        <li><a href="#testimonials">Parent Reviews</a></li>
+        <li><a href="#contact">Enroll Now</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="footer-heading">Contact Us</div>
+      <ul class="footer-links">
+        <li><a href="tel:+254769711882">📞 0769 711 882</a></li>
+        <li><a href="https://wa.me/254769711882" target="_blank">💬 WhatsApp Us</a></li>
+        <li><a href="#">📍 Ruiru, Kiambu</a></li>
+        <li><a href="#">🕐 Mon–Sat, 6:30–18:00</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Little Angels Daycare · Ruiru, Kenya. All rights reserved.</p>
+    <p>Made with <span class="heart">❤️</span> for the little ones of Ruiru</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a class="whatsapp-float" href="https://wa.me/254769711882" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Mobile nav
+  function toggleNav() {
+    const links = document.getElementById('navLinks');
+    if (links.style.display === 'flex') {
+      links.style.display = '';
+    } else {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '70px';
+      links.style.left = '0';
+      links.style.right = '0';
+      links.style.background = '#FFF8F0';
+      links.style.padding = '20px';
+      links.style.borderBottom = '2px solid rgba(255,184,48,0.2)';
+      links.style.gap = '6px';
+    }
+  }
+
+  // Close mobile nav on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      const links = document.getElementById('navLinks');
+      links.style.display = '';
+    });
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target;
+    btn.textContent = '✅ Message Sent!';
+    btn.style.background = 'var(--green)';
+    setTimeout(() => {
+      btn.textContent = 'Send Message ✉️';
+      btn.style.background = 'var(--coral)';
+    }, 3000);
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.08)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+</script>
+</body>
+</html>
